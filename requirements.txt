@@ -1,0 +1,4 @@
+fastapi>=0.115
+supabase>=2.15
+pywebpush>=2.0
+tzdata

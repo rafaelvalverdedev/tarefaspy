@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tarefas do dia</title>
+  <meta name="theme-color" content="#2748D8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tarefas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Entrada com senha -->
+  <section id="gate" class="gate" hidden>
+    <form id="gateForm" class="gate-card">
+      <h1>Tarefas do dia</h1>
+      <p>Digite a senha do app para continuar.</p>
+      <input id="gateToken" type="password" autocomplete="current-password" placeholder="Senha" required>
+      <p id="gateError" class="error" role="alert"></p>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <div id="shell" hidden>
+
+    <!-- HOJE -->
+    <main id="view-hoje" class="view">
+      <header class="day-head">
+        <p id="dateRest" class="date-rest"></p>
+        <h1 id="dateWeekday" class="date-weekday"></h1>
+        <div id="segments" class="segments" aria-hidden="true"></div>
+        <p id="progressText" class="progress-text"></p>
+      </header>
+
+      <ul id="todayList" class="task-list"></ul>
+      <p id="todayEmpty" class="empty" hidden>Nenhuma tarefa para hoje. Cadastre em “Tarefas”.</p>
+
+      <section class="note-box">
+        <label for="noteText">Anotações de hoje</label>
+        <textarea id="noteText" rows="5" placeholder="Escreva o que for importante hoje"></textarea>
+        <p id="noteStatus" class="note-status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <!-- TAREFAS -->
+    <main id="view-tarefas" class="view" hidden>
+      <header class="page-head">
+        <h1>Tarefas</h1>
+        <button id="newTask" class="btn primary small" type="button">Nova tarefa</button>
+      </header>
+
+      <section id="pushCard" class="push-card"></section>
+
+      <ul id="allTasks" class="task-list manage"></ul>
+      <p id="allEmpty" class="empty" hidden>Você ainda não tem tarefas. Toque em “Nova tarefa”.</p>
+
+      <p class="logout"><button id="logout" class="link" type="button">Sair deste aparelho</button></p>
+    </main>
+
+    <!-- ANOTAÇÕES -->
+    <main id="view-notas" class="view" hidden>
+      <header class="page-head"><h1>Anotações</h1></header>
+      <ul id="notesList" class="notes-list"></ul>
+      <p id="notesEmpty" class="empty" hidden>Nenhuma anotação ainda. Escreva na aba “Hoje”.</p>
+    </main>
+
+    <nav class="tabs" aria-label="Seções">
+      <button data-view="hoje" class="tab active" type="button">Hoje</button>
+      <button data-view="tarefas" class="tab" type="button">Tarefas</button>
+      <button data-view="notas" class="tab" type="button">Anotações</button>
+    </nav>
+  </div>
+
+  <!-- Cadastro / edição de tarefa -->
+  <dialog id="taskDialog" class="sheet">
+    <form id="taskForm" method="dialog">
+      <h2 id="dialogTitle">Nova tarefa</h2>
+
+      <label for="fTitle">Nome</label>
+      <input id="fTitle" type="text" maxlength="200" placeholder="Ex.: Beber água" required>
+
+      <label>Dias da semana</label>
+      <div id="dayChips" class="chips"></div>
+      <div class="presets">
+        <button type="button" class="link" data-preset="all">Todos os dias</button>
+        <button type="button" class="link" data-preset="week">Segunda a sexta</button>
+        <button type="button" class="link" data-preset="weekend">Fim de semana</button>
+      </div>
+
+      <label for="fTime">Lembrete às</label>
+      <div class="time-row">
+        <input id="fTime" type="time">
+        <button id="clearTime" type="button" class="link">Sem lembrete</button>
+      </div>
+
+      <label class="check"><input id="fActive" type="checkbox" checked> Tarefa ativa</label>
+
+      <p id="formError" class="error" role="alert"></p>
+
+      <div class="sheet-actions">
+        <button id="deleteTask" type="button" class="btn danger" hidden>Excluir</button>
+        <span class="spacer"></span>
+        <button id="cancelTask" type="button" class="btn">Cancelar</button>
+        <button class="btn primary" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
