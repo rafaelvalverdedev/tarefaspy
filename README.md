@@ -12,7 +12,6 @@ Nenhum job precisa zerar nada.
 2. SQL Editor > New query > cole o conteúdo de `supabase/schema.sql` > Run.
 3. Project Settings > API: copie a **Project URL** e a chave **service_role** (ou "secret").
 
-
 https://rqgksudujgtydcyempcb.supabase.co
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxZ2tzdWR1amd0eWRjeWVtcGNiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NjgxNzQ1MSwiZXhwIjoyMTEyMzkzNDUxfQ.WofT14fDtCOhOoU9an5NHJowP9WgaGNk06gj73f8YZ4
 
@@ -22,6 +21,10 @@ pip install cryptography
 python scripts/gen_vapid.py
 ```
 Guarde as duas linhas que aparecerem (`VAPID_PUBLIC_KEY` e `VAPID_PRIVATE_KEY`).
+
+VAPID_PUBLIC_KEY=BHk7jN_bpAV0RDRzoq-B7NWUV263dNFfjBSvZywsv7zPJFxggoaLbrPcvnaTvDySz-BQjmxYfJDCPzCAWrBw6CI
+VAPID_PRIVATE_KEY=90NPGQMlm-gpkcDhdZO8ih_tc-B4bmWtP5pVm1KbDZk
+
 
 ## 3. GitHub
 ```bash
@@ -52,6 +55,8 @@ git push -u origin main
 | `APP_TZ` | `America/Bahia` |
 
 4. Deploy. Anote o endereço (ex.: `https://tarefas-xxxx.vercel.app`).
+
+https://tarefaspy.vercel.app
 
 ## 5. Agendador (para os lembretes tocarem no horário)
 O cron gratuito da Vercel roda só 1 vez por dia, então use o cron-job.org (grátis):
